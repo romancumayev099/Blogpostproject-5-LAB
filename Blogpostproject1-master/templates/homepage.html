@@ -98,7 +98,7 @@
               
               <div class="header-content inline-flex ">
                 <div class="category-badge flex-1  h-4 w-4 m rounded-full m-1 bg-purple-100">
-                  <div class="h-2 w-2 rounded-full m-1 bg-pink-500 " ></div>
+                  <div class="h-2 w-2 rounded-full m-1 bg-red-500 " ></div>
                 </div>
                 {% for category in obj.categories.all %}
                 <div class="category-title flex-1 text-sm"> 
@@ -115,7 +115,7 @@
                 </div>
                 
                 <div class="mt-3">
-                <a href="{% url 'post' obj.slug %}" class="bg-blue-100 text-pink-500 rounded p-2 text-sm ">
+                <a href="{% url 'post' obj.slug %}" class="bg-blue-100 text-red-500 rounded p-2 text-sm ">
                   Read more
                 </a>
               </div>

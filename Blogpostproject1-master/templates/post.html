@@ -56,6 +56,26 @@
 			</div>
 
 
+			<!--  LIKE BURDA -->
+			{% if user.is_authenticated %}
+			<form method="POST" action="{% url 'like_post' post.slug %}" class="mb-6">
+				{% csrf_token %}
+				<button type="submit"
+					class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600">
+					❤️ Like ({{ post.total_likes }})
+				</button>
+			</form>
+			<div class="flex items-center text-gray-700 text-xl font-semibold">
+    		👁 <span class="ml-2">{{ post.views }}</span>
+  			</div>
+			{% else %}
+			<p class="text-sm text-gray-500 mb-6">
+				Like etmək üçün login olun
+			</p>
+			{% endif %}
+			<!--  LIKE QUTARDI -->
+
+
 			<!--Post Content-->
 
 			<div class="py-6">
@@ -63,7 +83,11 @@
 			</div>
 
 
-				
+		
+
+	
+
+	
 
 
 			<!--/ Post Content-->
@@ -74,6 +98,11 @@
 
 		<!--Divider-->
 		<hr class="border-b-2 border-gray-400 mb-8 mx-4">
+
+		
+
+
+
 
 
 
@@ -92,7 +121,30 @@
 		<!--Divider-->
 		<hr class="border-b-2 border-gray-400 mb-8 mx-4">
 
-	
+		    <h3>Comments</h3>
+
+			{% for comment in comments %}
+			    <p>
+					<strong>{{ comment.user.username }}</strong><br>
+					{{ comment.content }} <br>
+					<small>{{ comment.created_at }}</small>
+				</p>
+			{% empty %}
+			    <p>Hələ comment yoxdur.</p>
+			{% endfor %}
+
+			{% if user.is_authenticated %}
+			<form method="POST">
+				{% csrf_token %}
+				<textarea name="content" required placeholder="Şərh əlavə edin..."></textarea>
+				<button type="submit">Göndər</button>		  
+		    </form>
+			{% else %}
+			<p>Comment yazmaq üçün login olun.</p>
+			{% endif %}
+
+
+
 
 	</div>
 	<!--/container-->
@@ -142,6 +194,7 @@
 			document.getElementById("nav-content").classList.toggle("hidden");
 		}
 	</script>
+	
 
 <!-- </body> -->
 
