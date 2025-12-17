@@ -84,6 +84,7 @@ class About(models.Model):
     timestamp = models.DateTimeField(auto_now_add=True)
     content = models.TextField()
     thumbnail = models.ImageField(blank=True, null=True)  
+    
 
     def __str__(self):
         return self.title
